@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Good Morning Emaan 💛</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #fff6b7, #ffd1ff);
+    background-size: 400% 400%;
+    animation: bg 10s ease infinite;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  @keyframes bg {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  .card {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(4px);
+    max-width: 500px;
+  }
+
+  h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+    animation: glow 2s infinite;
+  }
+
+  @keyframes glow {
+    0% {text-shadow: 0 0 10px #ff4d6d;}
+    50% {text-shadow: 0 0 25px #ffffff;}
+    100% {text-shadow: 0 0 10px #ff4d6d;}
+  }
+
+  .typewriter {
+    font-size: 20px;
+    border-right: 2px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 5s steps(40, end) forwards, blink 0.8s infinite;
+    margin-bottom: 20px;
+  }
+
+  @keyframes typing {
+    from {width: 0;}
+    to {width: 100%;}
+  }
+
+  @keyframes blink {
+    50% {border-color: transparent;}
+  }
+
+  .heart {
+    font-size: 30px;
+    animation: float 2s infinite;
+    margin-top: 15px;
+    margin-bottom: 20px;
+  }
+
+  @keyframes float {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(0);}
+  }
+
+  .link-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .link-label {
+    font-size: 14px;
+    margin-bottom: 10px;
+    opacity: 0.9;
+  }
+
+  .link-box {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    word-break: break-all;
+    font-size: 12px;
+    font-family: monospace;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .copy-btn {
+    background: rgba(255, 255, 255, 0.9);
+    color: #ff4d6d;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    font-size: 14px;
+  }
+
+  .copy-btn:hover {
+    background: white;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+  }
+
+  .copy-btn:active {
+    transform: scale(0.95);
+  }
+
+  .copy-feedback {
+    font-size: 12px;
+    margin-top: 8px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .copy-feedback.show {
+    opacity: 1;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Good Morning 🌞</h1>
+  <div class="typewriter">
+    Good morning Emaan 💛  
+    May your day be filled with peace, smiles, and endless happiness ✨
+  </div>
+  <div class="heart">💛✨💛</div>
+
+  <div class="link-section">
+    <div class="link-label">📨 Share this link:</div>
+    <div class="link-box" id="linkBox"></div>
+    <button class="copy-btn" onclick="copyLink()">📋 Copy Link</button>
+    <div class="copy-feedback" id="feedback">✅ Link copied to clipboard!</div>
+  </div>
+</div>
+
+<script>
+  // Display the current page link
+  const pageLink = window.location.href;
+  document.getElementById('linkBox').textContent = pageLink;
+
+  // Copy link to clipboard
+  function copyLink() {
+    const linkText = document.getElementById('linkBox').textContent;
+    navigator.clipboard.writeText(linkText).then(() => {
+      const feedback = document.getElementById('feedback');
+      feedback.classList.add('show');
+      setTimeout(() => {
+        feedback.classList.remove('show');
+      }, 2000);
+    }).catch(err => {
+      alert('Failed to copy. Please try again.');
+    });
+  }
+</script>
+
+</body>
+</html>
